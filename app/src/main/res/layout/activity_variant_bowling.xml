@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".VariantBowlingActivity">
+    <FrameLayout
+        android:id="@+id/adViewContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_margin="10dp"
+        android:layout_below="@id/adViewContainer"
+        android:layout_above="@+id/btnPrevious">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bowling Solitaire"
+            android:gravity="center"
+            android:textSize="22sp"
+            android:textStyle="bold"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="It requires a deck without face-down cards, only Aces through 10s. \n
+Once you shuffle your deck, you set up spins by building a pyramid using flipped-over cards consisting of 4 rows. Therefore, your
+first row will have 1 card, the second 2, and so on and so forth. You can only flip
+the top card in these balls, and then you'll use them to try to knock the pins down. Scoring is done like in a regular game of bowling. "
+            android:textSize="22sp"/>
+        <com.google.android.ads.nativetemplates.TemplateView
+            android:id="@+id/nativeAdView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            app:gnt_template_type="@layout/gnt_small_template_view" />
+
+    </LinearLayout>
+    <Button
+        android:id="@+id/btnPrevious"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:layout_marginHorizontal="20dp"
+        android:text="@string/previous"
+        android:layout_above="@id/btnNext"/>
+    <Button
+        android:id="@+id/btnNext"
+        android:layout_alignParentBottom="true"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:layout_marginHorizontal="20dp"
+        android:text="@string/next"/>
+</RelativeLayout>

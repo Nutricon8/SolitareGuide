@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="girl_scout_green">#00AE58</color>
+    <color name="emerald_green">#009B77</color>
+    <color name="kelly_green">#046A38</color>
+    <color name="maroon">#800000</color>
+
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MethodTwoActivity">
+    <FrameLayout
+        android:id="@+id/adViewContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="10dp"
+        android:layout_below="@id/adViewContainer">
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Playing Solitaire"
+                android:gravity="center"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Look at the cards that are face up."
+                android:gravity="center"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="If there are any aces, place them above the seven piles to start your
+foundation piles. If there are no aces, rearrange the cards you have, moving only the face up cards. When
+you place a card on top (slightly lower so that you can still see both cards), it nust be a different
+color than the card you are placing it on top of and have value of one less. Thus, if you have a six of hearts, you can either
+place a five of spades or a five of clubs on top. Keep placing the cards on top of each other until
+you cannot move anymore. Each pile should be alternating in color and move in ascending order."
+                android:textSize="18sp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Keep the top card on each stack visible."
+                android:gravity="center"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="The card on top of each of the seven tableau columns should be face up.
+If you move a card, remeber to turn the card underneath it over."
+                android:textSize="18sp"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Build your foundation piles starting with the aces"
+                android:textSize="20sp"
+                android:gravity="center"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="If you have an ace above your cards, (eventually you should have all
+four aces there), you may move cards of the place cards of the corresponding suit on top of the pile in
+ascending (A, 2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K) order. Each ace will start a different foundation pile.
+For instance, the ace of spades might start the first pile, and the ace of hearts might start the second pile"
+                android:textSize="18sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Use the card stock pile if you run out of moves to make"
+                android:gravity="center"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Flip over the top three cards, and see if the top one can be placed anywhere.
+If you play the first card, see if you can put down the next. If you put down the second card, see if you can put down the last card.
+Then, if you put down the last card, put down another three cards from the reserve pile.
+If you cannot make a move with any of these cards, put them in a separate waste pile
+(taking care not to disturb the order). Repeat until your card stock pile has run out. Once your stock pile runs out, use the waste pile as your reserve. However, make sure that you do not shuffle it!"
+                android:textSize="18sp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Uncover hidden cards in the tableau columns during game play"
+                android:gravity="center"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="If you have cards that are hidden, you can move cards around
+                until you find places that you can hold and grab the desired cards and,
+                eventually, put it in the desired slot."
+                android:textSize="18sp" />
+            <com.google.android.ads.nativetemplates.TemplateView
+                android:id="@+id/nativeAdView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:gnt_template_type="@layout/gnt_small_template_view" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Start a new tableau column in an empty space using a king."
+                android:gravity="center"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="If you use all the cards in one of the seven piles, you place a king(but only a king) in the empty space."
+                android:textSize="18sp" />
+            <Button
+                android:id="@+id/btnPrevious"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginHorizontal="10dp"
+                android:text="@string/previous"/>
+            <Button
+                android:id="@+id/btnNext"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginHorizontal="10dp"
+                android:text="@string/next"/>
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>
