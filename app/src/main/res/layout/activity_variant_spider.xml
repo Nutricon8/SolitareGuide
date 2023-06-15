@@ -13,12 +13,11 @@
         android:layout_alignParentTop="true"/>
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical"
         android:gravity="center"
         android:layout_margin="10dp"
-        android:layout_below="@id/adViewContainer"
-        android:layout_above="@+id/nativeAdView">
+        android:layout_below="@+id/adViewContainer">
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -47,10 +46,4 @@ After completing a pile in the correct order, you can then place it in one of th
             android:layout_marginHorizontal="10dp"
             android:text="@string/next"/>
     </LinearLayout>
-    <com.google.android.ads.nativetemplates.TemplateView
-        android:id="@+id/nativeAdView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        app:gnt_template_type="@layout/gnt_small_template_view" />
 </RelativeLayout>

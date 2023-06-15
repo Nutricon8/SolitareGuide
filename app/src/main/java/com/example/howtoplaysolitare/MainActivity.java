@@ -78,22 +78,4 @@ public class MainActivity extends AppCompatActivity {
 
         adLoader.loadAd(new AdRequest.Builder().build());
     }
-    @Override
-    public void onBackPressed() {
-        super.onBackPressed();
-        if (mInterstitialAd != null) {
-            mInterstitialAd.show(MainActivity.this);
-
-            mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                @Override
-                public void onAdDismissedFullScreenContent() {
-                    super.onAdDismissedFullScreenContent();
-                    mInterstitialAd = null;
-                    finish();
-                }
-            });
-        } else {
-            finish();
-        }
-    }
 }

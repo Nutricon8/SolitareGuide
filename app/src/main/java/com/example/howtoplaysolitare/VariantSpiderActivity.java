@@ -30,7 +30,6 @@ public class VariantSpiderActivity extends AppCompatActivity {
         setContentView(R.layout.activity_variant_spider);
         Button btnNext = findViewById(R.id.btnNext);
         Button btnPrevious = findViewById(R.id.btnPrevious);
-        TemplateView nativeAdView = findViewById(R.id.nativeAdView);
         adViewContainer = findViewById(R.id.adViewContainer);
 
         btnNext.setOnClickListener(new View.OnClickListener() {
@@ -83,11 +82,6 @@ public class VariantSpiderActivity extends AppCompatActivity {
                         mInterstitialAd = null;
                     }
                 });
-        AdLoader adLoader = new AdLoader.Builder(this, getString(R.string.Native_Ad_Unit))
-                .forNativeAd(nativeAdView::setNativeAd).build();
-
-        adLoader.loadAd(new AdRequest.Builder().build());
-        adViewContainer.post(this::LoadBanner);
     }
 
     private void LoadBanner() {
@@ -116,22 +110,4 @@ public class VariantSpiderActivity extends AppCompatActivity {
         return AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, adWidth);
     }
 
-    @Override
-    public void onBackPressed() {
-        super.onBackPressed();
-        if (mInterstitialAd != null) {
-            mInterstitialAd.show(VariantSpiderActivity.this);
-
-            mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                @Override
-                public void onAdDismissedFullScreenContent() {
-                    super.onAdDismissedFullScreenContent();
-                    mInterstitialAd = null;
-                    finish();
-                }
-            });
-        } else {
-            finish();
-        }
-    }
 }

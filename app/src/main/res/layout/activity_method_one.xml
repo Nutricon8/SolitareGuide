@@ -23,11 +23,6 @@
                 android:textStyle="bold"
                 android:gravity="center"/>
 
-            <com.google.android.ads.nativetemplates.TemplateView
-                android:id="@+id/nativeAdView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:gnt_template_type="@layout/gnt_small_template_view" />
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

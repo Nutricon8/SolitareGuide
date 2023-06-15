@@ -31,9 +31,6 @@ public class MethodOneActivity extends AppCompatActivity {
         Button btnNext = findViewById(R.id.btnNext);
         Button btnPrevious = findViewById(R.id.btnPrevious);
         adViewContainer = findViewById(R.id.adViewContainer);
-        TemplateView nativeAdView = findViewById(R.id.nativeAdView);
-
-
         btnNext.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -84,11 +81,6 @@ public class MethodOneActivity extends AppCompatActivity {
                         mInterstitialAd = null;
                     }
                 });
-        AdLoader adLoader = new AdLoader.Builder(this, getString(R.string.Native_Ad_Unit))
-                .forNativeAd(nativeAdView::setNativeAd).build();
-
-        adLoader.loadAd(new AdRequest.Builder().build());
-        adViewContainer.post(this::LoadBanner);
     }
 
     private void LoadBanner() {
@@ -115,23 +107,5 @@ public class MethodOneActivity extends AppCompatActivity {
         int adWidth = (int) (widthPixels / density);
 
         return AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, adWidth);
-    }
-    @Override
-    public void onBackPressed() {
-        super.onBackPressed();
-        if (mInterstitialAd != null) {
-            mInterstitialAd.show(MethodOneActivity.this);
-
-            mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                @Override
-                public void onAdDismissedFullScreenContent() {
-                    super.onAdDismissedFullScreenContent();
-                    mInterstitialAd = null;
-                    finish();
-                }
-            });
-        } else {
-            finish();
-        }
     }
 }

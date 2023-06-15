@@ -27,7 +27,6 @@ public class VariationsActivity extends AppCompatActivity {
         Button btnBowling = findViewById(R.id.btnBowling);
         Button btnSpider = findViewById(R.id.btnSpider);
         Button btnForty = findViewById(R.id.btnForty);
-        TemplateView nativeAdView = findViewById(R.id.nativeAdView);
 
         btnBowling.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -116,27 +115,5 @@ public class VariationsActivity extends AppCompatActivity {
                         mInterstitialAd = null;
                     }
                 });
-        AdLoader adLoader = new AdLoader.Builder(this, getString(R.string.Native_Ad_Unit))
-                .forNativeAd(nativeAdView::setNativeAd).build();
-
-        adLoader.loadAd(new AdRequest.Builder().build());
-    }
-    @Override
-    public void onBackPressed() {
-        super.onBackPressed();
-        if (mInterstitialAd != null) {
-            mInterstitialAd.show(VariationsActivity.this);
-
-            mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                @Override
-                public void onAdDismissedFullScreenContent() {
-                    super.onAdDismissedFullScreenContent();
-                    mInterstitialAd = null;
-                    finish();
-                }
-            });
-        } else {
-            finish();
-        }
     }
 }
