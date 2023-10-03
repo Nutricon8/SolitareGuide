@@ -2,16 +2,18 @@ package com.example.howtoplaysolitare;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.DisplayMetrics;
+import android.view.Display;
 import android.view.View;
-import android.widget.Button;
+import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
 
-import com.google.android.ads.nativetemplates.BuildConfig;
-import com.google.android.ads.nativetemplates.TemplateView;
-import com.google.android.gms.ads.AdLoader;
 import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.MobileAds;
@@ -20,14 +22,14 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 
 public class MainActivity extends AppCompatActivity {
     private InterstitialAd mInterstitialAd;
+    private FrameLayout adViewContainer;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        Button btnStart = findViewById(R.id.btnStart);
-        Button btnShare = findViewById(R.id.btnShare);
-        TemplateView nativeAdView = findViewById(R.id.nativeAdView);
+        CardView btnStart = findViewById(R.id.btnStart);
+        adViewContainer = findViewById(R.id.adViewContainer);
 
         btnStart.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -49,17 +51,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        btnShare.setOnClickListener(view -> {
-            Intent sendIntent = new Intent();
-            sendIntent.setAction(Intent.ACTION_SEND);
-            sendIntent.putExtra(Intent.EXTRA_SUBJECT, "B_Divine Loans");
-            String shareMessage= "\nLet me recommend you this application\n\n";
-            shareMessage = shareMessage + "https://play.google.com/store/apps/details?id=" + BuildConfig.LIBRARY_PACKAGE_NAME +"\n\n";
-            sendIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
-            sendIntent.setType("text/plain");
-            Intent shareIntent = Intent.createChooser(sendIntent, null);
-            startActivity(shareIntent);
-        });
         MobileAds.initialize(this);
         AdRequest adRequest = new AdRequest.Builder().build();
         InterstitialAd.load(this,getString(R.string.Interstitial_Ad_Unit), adRequest,
@@ -73,9 +64,27 @@ public class MainActivity extends AppCompatActivity {
                         mInterstitialAd = null;
                     }
                 });
-        AdLoader adLoader = new AdLoader.Builder(this, getString(R.string.Native_Ad_Unit))
-                .forNativeAd(nativeAdView::setNativeAd).build();
+        adViewContainer.post(this::LoadBanner);
+    }
 
-        adLoader.loadAd(new AdRequest.Builder().build());
+    private void LoadBanner() {
+        AdView adView = new AdView(this);
+        adView.setAdUnitId(getString(R.string.Banner_Ad_Unit));
+        adViewContainer.removeAllViews();
+        adViewContainer.addView(adView);
+        AdSize adSize = getAdSize();
+        adView.setAdSize(adSize);
+        AdRequest adRequest = new AdRequest.Builder().build();
+        adView.loadAd(adRequest);
+    }
+
+    private AdSize getAdSize() {
+        Display display = getWindowManager().getDefaultDisplay();
+        DisplayMetrics outMetrics = new DisplayMetrics();
+        display.getMetrics(outMetrics);
+        float widthPixels = outMetrics.widthPixels;
+        float density = outMetrics.density;
+        int adWidth = (int) (widthPixels / density);
+        return AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, adWidth);
     }
 }

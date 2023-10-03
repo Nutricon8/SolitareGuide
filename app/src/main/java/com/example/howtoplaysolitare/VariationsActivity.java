@@ -1,15 +1,13 @@
 package com.example.howtoplaysolitare;
 
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 
-import com.google.android.ads.nativetemplates.TemplateView;
-import com.google.android.gms.ads.AdLoader;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
@@ -23,7 +21,6 @@ public class VariationsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_variations);
 
-        Button btnPrevious = findViewById(R.id.btnPrevious);
         Button btnBowling = findViewById(R.id.btnBowling);
         Button btnSpider = findViewById(R.id.btnSpider);
         Button btnForty = findViewById(R.id.btnForty);
@@ -82,24 +79,6 @@ public class VariationsActivity extends AppCompatActivity {
                     });
                 } else {
                     startActivity(intent);
-                }
-            }
-        });
-        btnPrevious.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (mInterstitialAd != null) {
-                    mInterstitialAd.show(VariationsActivity.this);
-                    mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                        @Override
-                        public void onAdDismissedFullScreenContent() {
-                            super.onAdDismissedFullScreenContent();
-                            mInterstitialAd = null;
-                            finish();
-                        }
-                    });
-                } else {
-                    finish();
                 }
             }
         });

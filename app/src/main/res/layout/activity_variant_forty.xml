@@ -21,20 +21,16 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="You need to build the tableau in descending sequence from King to Ace of a similar suit, instead of using alternating colors. Players can fill the empty space with any cards. \n
-The game is won when you transfer cards in a correct sequence to the foundations."
+            android:text="💡 You need to build the tableau in descending sequence from King to Ace of a similar suit, instead of using alternating colors. Players can fill the empty space with any cards. \n
+💡 The game is won when you transfer cards in a correct sequence to the foundations."
             android:textSize="22sp"/>
-        <com.google.android.ads.nativetemplates.TemplateView
-            android:id="@+id/nativeAdView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginVertical="10dp"
-            app:gnt_template_type="@layout/gnt_medium_template_view" />
-        <Button
-            android:id="@+id/btnPrevious"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginHorizontal="10dp"
-            android:text="@string/previous"/>
     </LinearLayout>
+
+    <com.google.android.ads.nativetemplates.TemplateView
+        android:id="@+id/nativeAdView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="10dp"
+        android:layout_alignParentBottom="true"
+        app:gnt_template_type="@layout/gnt_medium_template_view" />
 </RelativeLayout>

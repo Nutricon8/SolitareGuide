@@ -29,12 +29,13 @@
                 android:text="Try playing Forty Thieves solitaire"
                 android:gravity="center"
                 android:textSize="20sp"
+                android:layout_marginVertical="10dp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="This version is easier than normal solitaire because you can see the cards in each pile (since they are all face up. The object is
+                android:text="💡 This version is easier than normal solitaire because you can see the cards in each pile (since they are all face up. The object is
 still to make a stack for each suit in descending order. When laying out the cards, deal 10 rows
 of cards with four cards in each pile, all face up. You can only move the top card of each row at a time."
                 android:textSize="18sp"/>
@@ -45,12 +46,13 @@ of cards with four cards in each pile, all face up. You can only move the top ca
                 android:text="Keep the top card on each stack visible."
                 android:gravity="center"
                 android:textSize="20sp"
+                android:layout_marginVertical="10dp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="The card on top of each of the seven tableau columns should be face up.
+                android:text="💡 The card on top of each of the seven tableau columns should be face up.
 If you move a card, remeber to turn the card underneath it over."
                 android:textSize="18sp"/>
 
@@ -59,13 +61,13 @@ If you move a card, remeber to turn the card underneath it over."
                 android:layout_height="wrap_content"
                 android:text="Build your foundation piles starting with the aces"
                 android:textSize="20sp"
-                android:gravity="center"
+                android:layout_marginVertical="10dp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="If you have an ace above your cards, (eventually you should have all
+                android:text="💡 If you have an ace above your cards, (eventually you should have all
 four aces there), you may move cards of the place cards of the corresponding suit on top of the pile in
 ascending (A, 2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K) order. Each ace will start a different foundation pile.
 For instance, the ace of spades might start the first pile, and the ace of hearts might start the second pile"
@@ -74,13 +76,13 @@ For instance, the ace of spades might start the first pile, and the ace of heart
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Use the card stock pile if you run out of moves to make"
-                android:gravity="center"
+                android:layout_marginVertical="10dp"
                 android:textSize="20sp"
                 android:textStyle="bold" />
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Flip over the top three cards, and see if the top one can be placed anywhere.
+                android:text="💡 Flip over the top three cards, and see if the top one can be placed anywhere.
 If you play the first card, see if you can put down the next. If you put down the second card, see if you can put down the last card.
 Then, if you put down the last card, put down another three cards from the reserve pile.
 If you cannot make a move with any of these cards, put them in a separate waste pile
@@ -90,29 +92,22 @@ If you cannot make a move with any of these cards, put them in a separate waste 
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Uncover hidden cards in the tableau columns during game play"
-                android:gravity="center"
+                android:layout_marginVertical="10dp"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="If you have cards that are hidden, you can move cards around
+                android:text="💡 If you have cards that are hidden, you can move cards around
                 until you find places that you can hold and grab the desired cards and,
                 eventually, put it in the desired slot."
                 android:textSize="18sp" />
-
-            <com.google.android.ads.nativetemplates.TemplateView
-                android:id="@+id/nativeAdView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginVertical="10dp"
-                app:gnt_template_type="@layout/gnt_small_template_view" />
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Start a new tableau column in an empty space using a king."
-                android:gravity="center"
+                android:layout_marginVertical="10dp"
                 android:textSize="20sp"
                 android:textStyle="bold" />
             <TextView
@@ -120,13 +115,6 @@ If you cannot make a move with any of these cards, put them in a separate waste 
                 android:layout_height="wrap_content"
                 android:text="If you use all the cards in one of the seven piles, you place a king(but only a king) in the empty space."
                 android:textSize="18sp" />
-
-            <Button
-                android:id="@+id/btnPrevious"
-                android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:layout_marginHorizontal="10dp"
-                android:text="@string/previous"/>
         </LinearLayout>
     </ScrollView>
     <FrameLayout

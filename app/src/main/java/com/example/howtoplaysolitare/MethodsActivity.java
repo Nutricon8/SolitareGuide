@@ -22,8 +22,6 @@ public class MethodsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_methods);
-
-        Button btnPrevious = findViewById(R.id.btnPrevious);
         Button btnMethod1 = findViewById(R.id.btnMethod1);
         Button btnMethod2 = findViewById(R.id.btnMethod2);
         Button btnMethod3 = findViewById(R.id.btnMethod3);
@@ -103,24 +101,6 @@ public class MethodsActivity extends AppCompatActivity {
                     });
                 } else {
                     startActivity(intent);
-                }
-            }
-        });
-        btnPrevious.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (mInterstitialAd != null) {
-                    mInterstitialAd.show(MethodsActivity.this);
-                    mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                        @Override
-                        public void onAdDismissedFullScreenContent() {
-                            super.onAdDismissedFullScreenContent();
-                            mInterstitialAd = null;
-                            finish();
-                        }
-                    });
-                } else {
-                    finish();
                 }
             }
         });

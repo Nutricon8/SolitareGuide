@@ -29,7 +29,6 @@ public class TipsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_tips);
 
         Button btnNext = findViewById(R.id.btnNext);
-        Button btnPrevious = findViewById(R.id.btnPrevious);
         TemplateView nativeAdView = findViewById(R.id.nativeAdView);
         adViewContainer = findViewById(R.id.adViewContainer);
 
@@ -53,24 +52,6 @@ public class TipsActivity extends AppCompatActivity {
             }
         });
 
-        btnPrevious.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (mInterstitialAd != null) {
-                    mInterstitialAd.show(TipsActivity.this);
-                    mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                        @Override
-                        public void onAdDismissedFullScreenContent() {
-                            super.onAdDismissedFullScreenContent();
-                            mInterstitialAd = null;
-                            finish();
-                        }
-                    });
-                } else {
-                    finish();
-                }
-            }
-        });
         AdRequest adRequest = new AdRequest.Builder().build();
         InterstitialAd.load(this,getString(R.string.Interstitial_Ad_Unit), adRequest,
                 new InterstitialAdLoadCallback() {

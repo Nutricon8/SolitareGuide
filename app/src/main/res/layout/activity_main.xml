@@ -13,37 +13,45 @@
         android:gravity="center"
         android:textStyle="bold"
         android:textSize="24sp"
+        android:layout_marginVertical="20dp"
         android:layout_alignParentTop="true"/>
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="10dp"
-        android:gravity="center"
-        android:layout_below="@+id/title">
-        <Button
-            android:id="@+id/btnStart"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:backgroundTint="@color/maroon"
-            android:text="@string/start"/>
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:scaleType="centerCrop"
-            android:cropToPadding="true"
-            android:src="@drawable/solitaire"/>
-        <Button
-            android:id="@+id/btnShare"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="@string/share" />
-    </LinearLayout>
 
-    <com.google.android.ads.nativetemplates.TemplateView
-        android:id="@+id/nativeAdView"
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        app:gnt_template_type="@layout/gnt_medium_template_view" />
+        app:cardElevation="8dp"
+        app:cardCornerRadius="10dp"
+        android:id="@+id/btnStart"
+        android:layout_below="@id/title"
+        android:clickable="true"
+        android:layout_margin="5dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:src="@drawable/solitaire"
+                android:scaleType="centerCrop"
+
+                />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:text="LAUNCH"
+                android:textColor="@color/emerald_green"/>
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <FrameLayout
+        android:id="@+id/adViewContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"/>
 </RelativeLayout>

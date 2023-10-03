@@ -32,7 +32,6 @@ public class HomeActivity extends AppCompatActivity {
         Button btnMethods = findViewById(R.id.btnMethods);
         Button btnTips = findViewById(R.id.btnTips);
         Button btnVariants = findViewById(R.id.btnVariants);
-        Button btnPrevious = findViewById(R.id.btnPrevious);
         adViewContainer = findViewById(R.id.adViewContainer);
         TemplateView nativeAdView = findViewById(R.id.nativeAdView);
 
@@ -93,25 +92,6 @@ public class HomeActivity extends AppCompatActivity {
                     });
                 } else {
                     startActivity(intent);
-                }
-            }
-        });
-
-        btnPrevious.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (mInterstitialAd != null) {
-                    mInterstitialAd.show(HomeActivity.this);
-                    mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                        @Override
-                        public void onAdDismissedFullScreenContent() {
-                            super.onAdDismissedFullScreenContent();
-                            mInterstitialAd = null;
-                            finish();
-                        }
-                    });
-                } else {
-                    finish();
                 }
             }
         });

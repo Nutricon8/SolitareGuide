@@ -11,8 +11,6 @@ import android.widget.FrameLayout;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.ads.nativetemplates.TemplateView;
-import com.google.android.gms.ads.AdLoader;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
@@ -29,7 +27,6 @@ public class VariantSpiderActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_variant_spider);
         Button btnNext = findViewById(R.id.btnNext);
-        Button btnPrevious = findViewById(R.id.btnPrevious);
         adViewContainer = findViewById(R.id.adViewContainer);
 
         btnNext.setOnClickListener(new View.OnClickListener() {
@@ -52,24 +49,6 @@ public class VariantSpiderActivity extends AppCompatActivity {
             }
         });
 
-        btnPrevious.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (mInterstitialAd != null) {
-                    mInterstitialAd.show(VariantSpiderActivity.this);
-                    mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                        @Override
-                        public void onAdDismissedFullScreenContent() {
-                            super.onAdDismissedFullScreenContent();
-                            mInterstitialAd = null;
-                            finish();
-                        }
-                    });
-                } else {
-                    finish();
-                }
-            }
-        });
         AdRequest adRequest = new AdRequest.Builder().build();
         InterstitialAd.load(this,getString(R.string.Interstitial_Ad_Unit), adRequest,
                 new InterstitialAdLoadCallback() {
@@ -82,6 +61,8 @@ public class VariantSpiderActivity extends AppCompatActivity {
                         mInterstitialAd = null;
                     }
                 });
+
+        adViewContainer.post(this::LoadBanner);
     }
 
     private void LoadBanner() {

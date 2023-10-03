@@ -11,8 +11,6 @@ import android.widget.FrameLayout;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.ads.nativetemplates.TemplateView;
-import com.google.android.gms.ads.AdLoader;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
@@ -30,8 +28,6 @@ public class TipsNextActivity extends AppCompatActivity {
         setContentView(R.layout.activity_tips_next);
 
         Button btnNext = findViewById(R.id.btnNext);
-        Button btnPrevious = findViewById(R.id.btnPrevious);
-        TemplateView nativeAdView = findViewById(R.id.nativeAdView);
         adViewContainer = findViewById(R.id.adViewContainer);
 
         btnNext.setOnClickListener(new View.OnClickListener() {
@@ -56,24 +52,6 @@ public class TipsNextActivity extends AppCompatActivity {
             }
         });
 
-        btnPrevious.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (mInterstitialAd != null) {
-                    mInterstitialAd.show(TipsNextActivity.this);
-                    mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                        @Override
-                        public void onAdDismissedFullScreenContent() {
-                            super.onAdDismissedFullScreenContent();
-                            mInterstitialAd = null;
-                            finish();
-                        }
-                    });
-                } else {
-                    finish();
-                }
-            }
-        });
         AdRequest adRequest = new AdRequest.Builder().build();
         InterstitialAd.load(this,getString(R.string.Interstitial_Ad_Unit), adRequest,
                 new InterstitialAdLoadCallback() {
@@ -86,10 +64,6 @@ public class TipsNextActivity extends AppCompatActivity {
                         mInterstitialAd = null;
                     }
                 });
-        AdLoader adLoader = new AdLoader.Builder(this, getString(R.string.Native_Ad_Unit))
-                .forNativeAd(nativeAdView::setNativeAd).build();
-
-        adLoader.loadAd(new AdRequest.Builder().build());
         adViewContainer.post(this::LoadBanner);
     }
 
